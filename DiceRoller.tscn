@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://t1ipmfn8tg38"]
+
+[ext_resource type="Script" uid="uid://j3g684pyg0j6" path="res://DiceRoller.cs" id="1_412w2"]
+[ext_resource type="Texture2D" uid="uid://5pmjferj5gbq" path="res://assets/die_white/die_white_1.png" id="2_0ey31"]
+[ext_resource type="Texture2D" uid="uid://bmnmfj8v6f7uy" path="res://assets/die_white/die_white_2.png" id="3_1hsqf"]
+[ext_resource type="Texture2D" uid="uid://31a6g21r01kb" path="res://assets/die_white/die_white_3.png" id="4_nscn4"]
+[ext_resource type="Texture2D" uid="uid://mrhuvo6ai5tu" path="res://assets/die_white/die_white_4.png" id="5_scul5"]
+[ext_resource type="Texture2D" uid="uid://w1j2rlo4tc41" path="res://assets/die_white/die_white_5.png" id="6_0ghbw"]
+[ext_resource type="Texture2D" uid="uid://xbuxw2025j7l" path="res://assets/die_white/die_white_6.png" id="7_2pfnv"]
+[ext_resource type="Texture2D" uid="uid://vdup7200opi" path="res://assets/die_red/die_red_1.png" id="8_2pfnv"]
+[ext_resource type="FontFile" uid="uid://dfm4uwaqdyvot" path="res://assets/Sangyo-Regular.ttf" id="8_cbqbd"]
+[ext_resource type="Texture2D" uid="uid://cc8r8ba54ggar" path="res://assets/die_red/die_red_2.png" id="9_cbqbd"]
+[ext_resource type="AudioStream" uid="uid://ccxc0wx44hn2n" path="res://assets/Roll 1d6.wav" id="9_hkoi7"]
+[ext_resource type="Texture2D" uid="uid://dibgbo6kfqcme" path="res://assets/die_red/die_red_3.png" id="10_hkoi7"]
+[ext_resource type="Texture2D" uid="uid://cwlw86hvhb1my" path="res://assets/die_red/die_red_4.png" id="11_rsmnx"]
+[ext_resource type="Texture2D" uid="uid://cvg26wijwe3s" path="res://assets/die_red/die_red_5.png" id="12_h7p2a"]
+[ext_resource type="Texture2D" uid="uid://bpel8nsqmaa7f" path="res://assets/die_red/die_red_6.png" id="13_sh70c"]
+
+[node name="DiceRoller" type="Control" unique_id=2025709167]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_412w2")
+FaceTexturesPlayer1 = [ExtResource("2_0ey31"), ExtResource("3_1hsqf"), ExtResource("4_nscn4"), ExtResource("5_scul5"), ExtResource("6_0ghbw"), ExtResource("7_2pfnv")]
+FaceTexturesPlayer2 = [ExtResource("8_2pfnv"), ExtResource("9_cbqbd"), ExtResource("10_hkoi7"), ExtResource("11_rsmnx"), ExtResource("12_h7p2a"), ExtResource("13_sh70c")]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=547632327]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.38940004, 0.47509006, 0.66, 1)
+
+[node name="ResultLabel" type="Label" parent="." unique_id=909957631]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("8_cbqbd")
+theme_override_font_sizes/font_size = 64
+text = "Result"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RollButton" type="Button" parent="." unique_id=894872998]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -62.0
+offset_top = -196.0
+offset_right = 62.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("8_cbqbd")
+theme_override_font_sizes/font_size = 64
+text = "Roll"
+icon_alignment = 1
+expand_icon = true
+
+[node name="DiePlayer1" type="Sprite2D" parent="." unique_id=32170455]
+position = Vector2(1267, 540)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_0ey31")
+
+[node name="DiePlayer2" type="Sprite2D" parent="." unique_id=1067900858]
+position = Vector2(634, 540)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("8_2pfnv")
+
+[node name="ScoreLabelPlayer1" type="Label" parent="." unique_id=1848905419]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -404.0
+offset_top = -44.0
+offset_right = -20.0
+offset_bottom = 44.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_cbqbd")
+theme_override_font_sizes/font_size = 64
+text = "Player 1 score: 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabelPlayer2" type="Label" parent="." unique_id=866343790]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = -32.5
+offset_right = 404.0
+offset_bottom = 32.5
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_cbqbd")
+theme_override_font_sizes/font_size = 64
+text = "Player 2 score: 1"
+vertical_alignment = 1
+
+[node name="RollSound" type="AudioStreamPlayer" parent="." unique_id=879446003]
+stream = ExtResource("9_hkoi7")
+
+[connection signal="pressed" from="RollButton" to="." method="RollDie"]
