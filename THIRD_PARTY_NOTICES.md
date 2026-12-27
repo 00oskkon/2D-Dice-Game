@@ -22,4 +22,4 @@ Used at `assets/Roll 1d6.wav`
 Designed by Chequered Ink\
 Licensed under Creative Commons Zero v1.0 Universal\
 License available at `LICENSES/CC0-1.0.txt`\
-Used at	`assets/die_red/` and `assets/die_white/`
+Used at	`assets/die_red/`, `assets/die_white/`, and a modified `icon.svg`

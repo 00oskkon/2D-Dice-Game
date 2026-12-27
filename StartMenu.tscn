@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://bsnyyhe7uci6t"]
+
+[ext_resource type="Script" uid="uid://cff5pdi1fmtwo" path="res://StartMenu.cs" id="1_ufv5y"]
+[ext_resource type="FontFile" uid="uid://dfm4uwaqdyvot" path="res://assets/Sangyo-Regular.ttf" id="2_0d5ky"]
+
+[node name="StartMenu" type="CanvasLayer" unique_id=1780738333]
+script = ExtResource("1_ufv5y")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=153072728]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.38940004, 0.47509006, 0.66, 1)
+
+[node name="StartButton" type="Button" parent="." unique_id=1868197226]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.5
+offset_top = -46.5
+offset_right = 148.5
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_0d5ky")
+theme_override_font_sizes/font_size = 92
+text = "Start Game!"
+
+[node name="NameLabel" type="Label" parent="." unique_id=610902621]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -207.0
+offset_top = 100.0
+offset_right = 207.0
+offset_bottom = 193.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_0d5ky")
+theme_override_font_sizes/font_size = 92
+text = "2D Dice Game"
+
+[node name="HelpButton" type="Button" parent="." unique_id=1746688438]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -156.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 120.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("2_0d5ky")
+theme_override_font_sizes/font_size = 64
+text = " Help "
+
+[node name="HelpPopup" type="Popup" parent="." unique_id=1826333923]
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(716, 500)
+
+[node name="ColorRect" type="ColorRect" parent="HelpPopup" unique_id=1310234296]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.17700002, 0.21595003, 0.3, 1)
+
+[node name="HelpLabel" type="Label" parent="HelpPopup" unique_id=2107674248]
+custom_minimum_size = Vector2(716, 500)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -358.0
+offset_top = -250.0
+offset_right = 358.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_0d5ky")
+theme_override_font_sizes/font_size = 64
+text = "Click the \"roll\" button to roll the dice!
+
+First to get 10 points wins!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="HelpTimer" type="Timer" parent="." unique_id=1264025771]
+wait_time = 3.0
+one_shot = true
+
+[node name="CreditsButton" type="Button" parent="." unique_id=68586]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 227.0
+offset_bottom = 120.0
+theme_override_fonts/font = ExtResource("2_0d5ky")
+theme_override_font_sizes/font_size = 64
+text = " Credits "
+
+[node name="CreditsPopup" type="Popup" parent="." unique_id=2044635615]
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(716, 500)
+visible = true
+
+[node name="ColorRect" type="ColorRect" parent="CreditsPopup" unique_id=425625353]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.17700002, 0.21595003, 0.3, 1)
+
+[node name="CreditsLabel" type="Label" parent="CreditsPopup" unique_id=487797422]
+custom_minimum_size = Vector2(716, 500)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -358.0
+offset_top = -250.0
+offset_right = 358.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_0d5ky")
+theme_override_font_sizes/font_size = 64
+text = "Made by 00oskkon
+
+https://github.com/00oskkon/
+2D-Dice-Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CreditsTimer" type="Timer" parent="." unique_id=1138450344]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="pressed" from="StartButton" to="." method="OnStartButtonPressed"]
+[connection signal="pressed" from="HelpButton" to="." method="OnHelpButtonPressed"]
+[connection signal="timeout" from="HelpTimer" to="." method="OnHelpTimerTimeout"]
+[connection signal="pressed" from="CreditsButton" to="." method="OnCreditsButtonPressed"]
+[connection signal="timeout" from="CreditsTimer" to="." method="OnCreditsTimerTimeout"]

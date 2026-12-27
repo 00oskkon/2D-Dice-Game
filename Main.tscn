@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bu0d4kh8nopyd"]
+
+[ext_resource type="Script" uid="uid://yvt7x6y3kqv8" path="res://Main.cs" id="1_r0du0"]
+[ext_resource type="PackedScene" uid="uid://bsnyyhe7uci6t" path="res://StartMenu.tscn" id="1_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://t1ipmfn8tg38" path="res://DiceRoller.tscn" id="2_r0du0"]
+
+[node name="Main" type="Node" unique_id=111519403]
+script = ExtResource("1_r0du0")
+
+[node name="StartMenu" parent="." unique_id=1780738333 instance=ExtResource("1_uu6xs")]
+visible = false
+
+[node name="DiceRoller" parent="." unique_id=2025709167 instance=ExtResource("2_r0du0")]
+visible = false

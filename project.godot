@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="2D Dice Game"
-run/main_scene="res://DiceRoller.tscn"
+run/main_scene="uid://bu0d4kh8nopyd"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 

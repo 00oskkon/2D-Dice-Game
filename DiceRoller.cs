@@ -13,12 +13,14 @@ public partial class DiceRoller : Control
 
         // Define variables
         private Label _resultLabel;
-        private Label _scoreLabelPlayer1;
-        private Label _scoreLabelPlayer2;
+        private Label _currentPlayerLabel;
+        private Label _totalRollLabel;
         private Button _rollButton;
-        private AudioStreamPlayer _rollSound;
         private Sprite2D _dieSpritePlayer1;
         private Sprite2D _dieSpritePlayer2;
+        private Label _scoreLabelPlayer1;
+        private Label _scoreLabelPlayer2;
+        private AudioStreamPlayer _rollSound;
         private Vector2 _dieRestPosPlayer1;
         private Vector2 _dieRestPosPlayer2;
         private Tween _shakeTween;
@@ -29,6 +31,9 @@ public partial class DiceRoller : Control
 
         // Whos turn it is
         private int _turn;
+
+        // What the die rolls
+        private int _roll;
         #endregion
 
         /// <summary>
@@ -39,16 +44,34 @@ public partial class DiceRoller : Control
         {
                 // Set the variables
                 _resultLabel = GetNode<Label>("ResultLabel");
-                _scoreLabelPlayer1 = GetNode<Label>("ScoreLabelPlayer1");
-                _scoreLabelPlayer2 = GetNode<Label>("ScoreLabelPlayer2");
+                _currentPlayerLabel = GetNode<Label>("CurrentPlayerLabel");
+                _totalRollLabel = GetNode<Label>("TotalRollLabel");
                 _rollButton = GetNode<Button>("RollButton");
-                _rollSound = GetNode<AudioStreamPlayer>("RollSound");
                 _dieSpritePlayer1 = GetNode<Sprite2D>("DiePlayer1");
                 _dieSpritePlayer2 = GetNode<Sprite2D>("DiePlayer2");
+                _scoreLabelPlayer1 = GetNode<Label>("ScoreLabelPlayer1");
+                _scoreLabelPlayer2 = GetNode<Label>("ScoreLabelPlayer2");
+                _rollSound = GetNode<AudioStreamPlayer>("RollSound");
 
                 // Rest position is the same as texture position
                 _dieRestPosPlayer1 = _dieSpritePlayer1.Position;
                 _dieRestPosPlayer2 = _dieSpritePlayer2.Position;
+
+                NewGame();
+        }
+
+
+        /// <summary>
+        /// Fuction to handle a new game
+        /// is called when the start button on the main menu is pressed
+        /// </summary>
+        public void NewGame()
+        {
+                _resultLabel.Text = "Result";
+                _currentPlayerLabel.Text = "Next roll: Player 1";
+                _totalRollLabel.Text = "Total Rolls: 0";
+                _scoreLabelPlayer1.Text = "Player 1 score: 0";
+                _scoreLabelPlayer2.Text = "Player 2 score: 0";
 
                 // No score yet :(
                 _scorePlayer1 = 0;
@@ -64,15 +87,38 @@ public partial class DiceRoller : Control
         /// </summary>
         private void RollDie()
         {
+                // What the roll is, between 1-6
+                _roll = GD.RandRange(1, 6);
+                //_roll = 10;
+                GD.Print("Roll: " + _roll);
+
                 // If turn is not even it is player 1's turn
                 if (_turn % 2 != 0)
                 {
+                        _scorePlayer2 = OpponentDiceHandler(_scorePlayer2, _scoreLabelPlayer2, 2);
                         _scorePlayer1 = PlayerDiceHandler(_scorePlayer1, _dieSpritePlayer1, FaceTexturesPlayer1, _scoreLabelPlayer1, 1, _dieRestPosPlayer1);
+                        _currentPlayerLabel.Text = "Next roll: Player 2";
                 }
                 // If turn is even it is player 2's turn
                 else
                 {
+                        _scorePlayer1 = OpponentDiceHandler(_scorePlayer1, _scoreLabelPlayer1, 1);
                         _scorePlayer2 = PlayerDiceHandler(_scorePlayer2, _dieSpritePlayer2, FaceTexturesPlayer2, _scoreLabelPlayer2, 2, _dieRestPosPlayer2);
+                        _currentPlayerLabel.Text = "Next roll: Player 1";
+                }
+
+                int totalRolls = _turn -1;
+                _totalRollLabel.Text = $"Total Rolls: {totalRolls}";
+
+                if (_scorePlayer1 >= 10)
+                {
+                        var winscreen = GetNode<WinScreen>("WinScreen");
+                        winscreen.ShowMessage(1, totalRolls);
+                }
+                else if (_scorePlayer2 >= 10)
+                {
+                        var winscreen = GetNode<WinScreen>("WinScreen");
+                        winscreen.ShowMessage(2, totalRolls);
                 }
         }
 
@@ -83,23 +129,21 @@ public partial class DiceRoller : Control
         /// <param name="dieSprite"></param>
         /// <param name="FaceTextures"></param>
         /// <param name="scoreLabel"></param>
-        /// <param name="turn"></param>
+        /// <param name="nPlayer"></param>
         /// <param name="dieRestPos"></param>
         /// <returns></returns>
-        private int PlayerDiceHandler(int score, Sprite2D dieSprite, Texture2D[] FaceTextures, Label scoreLabel, int turn, Vector2 dieRestPos)
+        private int PlayerDiceHandler(int score, Sprite2D dieSprite, Texture2D[] FaceTextures, Label scoreLabel, int nPlayer, Vector2 dieRestPos)
         {
-                // What the roll is, between 1-6
-                int roll = GD.RandRange(1, 6);
-
                 // Add the roll to player score
-                score += roll;
+                score += _roll;
+                GD.Print($"Player {nPlayer} positive score: {score}\n");
 
                 // Set the texture of the die to the match the roll
-                dieSprite.Texture = FaceTextures[roll - 1];
+                dieSprite.Texture = FaceTextures[_roll - 1];
 
                 // Update labels in game with proper text
-                _resultLabel.Text = $"Player {turn} rolled a: {roll}";
-                scoreLabel.Text = $"Player {turn} score: {score}";
+                _resultLabel.Text = $"Player {nPlayer} rolled a: {_roll}";
+                scoreLabel.Text = $"Player {nPlayer} score: {score}";
 
                 // Add one to turn
                 _turn++;
@@ -109,6 +153,25 @@ public partial class DiceRoller : Control
 
                 // Call function to "shake" the die
                 ShakeDie(dieSprite, dieRestPos);
+
+                return score;
+        }
+
+        /// <summary>
+        /// Handle current opponent score, regardless of current player
+        /// </summary>
+        /// <param name="score"></param>
+        /// <param name="scoreLabel"></param>
+        /// <param name="nPlayer"></param>
+        /// <returns></returns>
+        private int OpponentDiceHandler(int score, Label scoreLabel, int nPlayer)
+        {
+                // Subtract the roll from opponent score
+                score -= _roll;
+                GD.Print($"Player {nPlayer} negative score: {score}");
+
+                // Update labels in game with proper text
+                scoreLabel.Text = $"Player {nPlayer} score: {score}";
 
                 return score;
         }

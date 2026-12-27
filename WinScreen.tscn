@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://boo61ahceojmj"]
+
+[ext_resource type="Script" uid="uid://byk0xfjv7rc3x" path="res://WinScreen.cs" id="1_0eiwq"]
+[ext_resource type="FontFile" uid="uid://dfm4uwaqdyvot" path="res://assets/Sangyo-Regular.ttf" id="2_cx6km"]
+
+[node name="WinScreen" type="Popup" unique_id=360145983]
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(1920, 1080)
+visible = true
+script = ExtResource("1_0eiwq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1694181250]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.47000003, 0.6025, 1, 1)
+
+[node name="WinLabel" type="Label" parent="." unique_id=1884721987]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -100.0
+offset_right = 250.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_cx6km")
+theme_override_font_sizes/font_size = 64
+text = "Player n has won!
+Total Rolls:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MessageTimer" type="Timer" parent="." unique_id=973304755]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="MessageTimer" to="." method="OnMessageTimerTimeout"]
